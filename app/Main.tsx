@@ -27,15 +27,16 @@ export default function Home({ posts }) {
             priority
             className="mx-auto h-auto w-full md:hidden"
           />
-          <div className="space-y-2 md:mt-16 md:flex md:py-3 md:items-center md:justify-between md:gap-12 md:space-y-0">
+          <div className="space-y-2 md:mt-16 md:flex md:items-center md:justify-between md:gap-12 md:space-y-0 md:py-3">
             <h1 className="text-3xl leading-9 font-thin tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:shrink-0 md:text-left md:text-6xl md:leading-14 dark:text-gray-100">
-              amanda<br />
+              amanda
+              <br />
               southworth
             </h1>
-            <p className="mx-auto max-w-3xl text-md leading-7 font-light text-gray-500 md:mx-0 md:max-w-xl md:text-right dark:text-gray-400">
-              trying to build software that will save your life. i develop/design/build, and
-              help startups/non-profits/tech that changes lives. i am enamored with software, social good,
-              computers, planes and select pieces of technology. nyc.
+            <p className="text-md mx-auto max-w-3xl leading-7 font-light text-gray-500 md:mx-0 md:max-w-xl md:text-right dark:text-gray-400">
+              trying to build software that will save your life. i develop/design/build, and help
+              startups/non-profits/tech that changes lives. i am enamored with software, social
+              good, computers, planes and select pieces of technology. nyc.
             </p>
           </div>
         </div>
