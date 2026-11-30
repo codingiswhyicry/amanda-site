@@ -1,0 +1,59 @@
+---
+title: 'the knife of engineering risk.'
+date: '2026-11-30'
+lastmod: '2026-11-30'
+tags: ['risk', 'safety']
+draft: false
+summary: 'Most of my last 4 years have been trying to answer the question, “What does it look like to cohabitate in a world perpetually at risk?”. And especially given my time in the climate space, “what does it look like to manage these risks without being able to model them effectively?” Understanding risk is quite simple. It is harm, combined with frequency and likelihood. But, each of those variables are so entirely hard to quantify. Risk is constantly a quantification problem that may never be solved: that is the very unknowable nature of a risk.'
+images: ['/static/images/twitter-card.png']
+---
+
+![A header of a beautiful cathedral and graphic about safety.](/static/images/blog/the-knife-of-engineering-risk/knife-of-eng-risk.png)
+
+When I was CTO at Faura, I had my first experience with a fraudulent candidate.
+
+When his resume came in, it was beyond perfect. It was "the stripper at a bachelor party" of resumes: enticing, clear, aligned with my needs, and timed well before irreparable commitments. We were building wildfire resilience software and this person had a long tenure at Delos Insurance, a wildfire insurer that we admired.
+
+The first clues were not anything too overt. The candidate was sitting in an entirely windowless room. I had questions, and most of my attempts to talk about where they lived (San Francisco) were not landing. When I asked specific questions about their experience, their eyes obviously went over to another screen and they recited an LLM-adjacent answer. I got off that call and didn't further the candidate, but I thought a lot about that experience.
+
+That experience is now the primary focus of my new job. I took a role as a founding engineer at Ropes AI, where we detect candidate fraud in the hiring process. It has been so many beautiful things to me in the 2 or so weeks since I have started, but it has mostly been running in the background of my mind as an unsolved problem. This is a brain dump of what has been slurrying around in my brain.
+
+Fraud, like risk, is a spectrum. All have committed some form of fraud in their life. Most people who fall for the fraud may not be harmed by it - some may benefit from it.
+
+Most people would actually find solving all fraud to be extremely annoying, and not worth what it costs in the added friction. Fraud is deterred by being overtly cautious, intrusive, and insistent. These are things that reduce the overall conversion of a given software product.
+
+This is why fraud is such a widespread topic within the fintech and e-commerce space, where it is directly related to loss of income. Stop someone fraudulent from buying an item, and you save yourself the cost of a charge back. Stop someone real, and you lose a customer. This is why public facing fraud systems are elegant machines of tiny levers that companies change depending on their risk appetite. (Read 'The Optimal Amount of Fraud is Non-Zero' for a better explanation than I have).
+
+Candidate fraud is adjacent. Someone who cheats on a coding exam is not the person who will be sending schematics of the self driving car LIDAR sensor to China. At Ropes, how do we find and quantify the fraud that is silent, and may even be beneficial for the organization in the short term, only to be harmful long term? Which paths do we navigate, and how do we build a business on top of that? Fraud can be great for companies, until it is not. Speaking of foreign spies, NVIDIA allegedly amassed a great amount of income through being able to evade US chip sanction laws, through Jensen Huang's affair partner. A risk is a gamble, until it becomes a wound that will changes the life of an organism forever.
+
+Risk, fraud, harm - these are intimate judgements that we are conceptualizing into artifacts like Stripe Radar, Anthropic's S-1 (which has a 70+ page section on existential risks), and bets on Polymarket.
+
+Software is only as good as the system that is built around it. The questions that we are asking the companies building these risky technologies are also questions that we should be asking ourselves. Recently, I wound down the company that I was the CTO and co-founder for 4 years.
+
+Post wind-down, I ruminated about the future of risk and who was going to hold it. That is constantly what I saw in the insurance industry: the existential crises and harms awaiting us all were met with indifference and annoyance by smart, analytical people who were jaded about all of the ways in which things go wrong.
+
+Most of my last 4 years have been trying to answer the question, "What does it look like to cohabitate in a world perpetually at risk?". And especially given my time in the climate space, "what does it look like to manage these risks without being able to model them effectively?"
+
+Understanding risk is quite simple. It is harm, combined with frequency and likelihood. But, each of those variables are so entirely hard to quantify. Risk is constantly a quantification problem that may never be solved: that is the very 'unknowable' nature of a risk.
+
+Most of the NATCAT models that insurers use to determine if your beloved home will be taken by a hurricane are years out of date, not often accurate, and are given major leeway to fail. That is somewhat on purpose: it is not that we do not have more accurate wildfire and severe weather modeling - the amount of resources in the space do not justify the innovation needed to make switching worthwhile. It is expensive to train, transfer people to new models, and to make them so much better that it is worthwhile. We will never get to better, because we are still waiting for best. Modeling is one way we have to understand the impact, but it is still an expensive guess.
+
+Years ago, I read 'Normal Accidents' by Charles Perrow. I had hoped to find nuggets of comfort about interacting with technologies that could deface humanity faster than we could disarm it.
+
+The author came to a conclusion that most people today are still struggling to wrap their heads around. The context and mild babble of the AI safety conversations in the background show that we don't really know how to cradle these technologies. Worse! Maybe we do know how to, but lack the ability to cradle them and live in a world that measures progress in consumption.
+
+What the thesis of Normal Accidents is, is that building technologies of interlinked systems will result in accidents that by engineering expectations, are normal. These are hyper-rare, hyper-visceral accidents that can cause a lot of harm. They are also boring, and hard to quantify until they are not.
+
+The reason they are normal by engineering expectations is because systems with high scale, high complexity, and low prioritization of safety or long term viability will inevitably end in harm. Complex systems of engineering are beautiful, but can cause invariably complex issues with modeling risk. The more components something has, the more it can fail, and the more those failures can interact with other failures in unexpected ways.
+
+These complex systems are the byproduct of the world we have grown: one in which complexity is the defining function of what makes something viable and novel. One where this engineering complexity inevitably results in these accidents.
+
+This is the Faustian bargain we aim to strike with risk: quantifying it, understanding it, and being able to moderate its' unknowable form while maintaining the progress that you need as a modern entity to survive.
+
+I think often of TWA flight 800, the lone center wing fuel tank that cascaded into the disintegration of a 747 over Long Island. Or, THERAC-25. The generative AI models talking people into suicide, or out of taking medication that would have kept them alive. These are sharp, painful incidents that show us just how far diverged we can stray from the systems we rely on. But, they also show us a mirror to the world that incubates and creates these technologies out of need.
+
+Admiral Cloudberg, an aviation accident writer, is my favorite for many reasons. But, one of the lines she wrote in an essay about an aircraft shootdown has crystallized into a constant thought of mine.
+
+![A quote of her essay that says, next time an accident happens, there will be anger, sorrow, and rage. But the world will accept it, because tragedy is the price of power.](/static/images/blog/the-knife-of-engineering-risk/IMG_1590.PNG)
+
+There is never a riskless world. Never a world without fraud, or without deception. But, understanding what that risk really costs us, not just today but decades after, is what we truly need to confront. Risk is about tradeoff, and what we are willing to suffer just as much as not. More bluntly, risk is about choosing what to lose ahead of time when we are wrong, so that we do not lose it all.

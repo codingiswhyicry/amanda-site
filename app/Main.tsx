@@ -10,31 +10,34 @@ export default function Home({ posts }) {
   return (
     <>
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pt-6 pb-8 text-center md:space-y-5">
+        <div className="space-y-2 pt-6 pb-8 text-center md:space-y-3">
           <Image
             src="/static/images/headers/landing-page-desktop.png"
             alt=""
             width={2000}
             height={1500}
             priority
-            className="mx-auto hidden h-auto w-full md:block"
+            className="mx-auto hidden h-auto w-1/2 md:mt-3 md:block"
           />
           <Image
             src="/static/images/headers/landing-page-mobile.png"
             alt=""
-            width={1497}
+            width={1400}
             height={3000}
             priority
             className="mx-auto h-auto w-full md:hidden"
           />
-          <h1 className="text-3xl leading-9 font-thin tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            amanda southworth
-          </h1>
-          <p className="mx-auto max-w-3xl text-lg leading-7 font-light text-gray-500 dark:text-gray-400">
-            trying to build software that will save your life. i [develop/design/build], and help
-            [startups/non-profits/tech] that changes lives. i love software, space, computers,
-            planes and select pieces of technology - nyc currently.
-          </p>
+          <div className="space-y-2 md:mt-16 md:flex md:py-3 md:items-center md:justify-between md:gap-12 md:space-y-0">
+            <h1 className="text-3xl leading-9 font-thin tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:shrink-0 md:text-left md:text-6xl md:leading-14 dark:text-gray-100">
+              amanda<br />
+              southworth
+            </h1>
+            <p className="mx-auto max-w-3xl text-md leading-7 font-light text-gray-500 md:mx-0 md:max-w-xl md:text-right dark:text-gray-400">
+              trying to build software that will save your life. i develop/design/build, and
+              help startups/non-profits/tech that changes lives. i am enamored with software, social good,
+              computers, planes and select pieces of technology. nyc.
+            </p>
+          </div>
         </div>
         <ul className="divide-y divide-gray-200 dark:divide-gray-700">
           {!posts.length && 'No posts found.'}

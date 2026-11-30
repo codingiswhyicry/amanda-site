@@ -1,6 +1,8 @@
 {
-  "frequently-asked-amandas": 4,
   "lists": 8,
+  "frequently-asked-amandas": 4,
+  "amanda-work": 17,
+  "astra-labs": 6,
   "mental-health": 10,
   "personal": 15,
   "autism": 1,
@@ -10,7 +12,6 @@
   "society": 7,
   "software": 12,
   "tech-for-good": 13,
-  "astra-labs": 6,
   "nonprofits": 5,
   "tiny-house": 1,
   "most-read": 2,
@@ -19,12 +20,12 @@
   "ai": 2,
   "aviation": 2,
   "technology": 5,
-  "safety": 3,
+  "safety": 4,
   "faura": 3,
   "artificial-intelligence": 1,
   "surveillance": 1,
   "hardware": 1,
+  "risk": 1,
   "space": 1,
-  "social-media": 2,
-  "amanda-work": 17
+  "social-media": 2
 }
