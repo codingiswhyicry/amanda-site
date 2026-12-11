@@ -22,11 +22,8 @@ const siteMetadata = {
       googleAnalyticsId: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || '', // e.g. G-XXXXXXX
     },
   },
-  newsletter: {
-    // supports mailchimp, buttondown, convertkit, klaviyo, revue, emailoctopus, beehive
-    // Please add your .env file and modify it according to your selection
-    provider: 'beehiiv',
-  },
+  // Beehiiv subscribe form ID (Beehiiv > Grow > Subscribe Forms). Remove to hide the form.
+  beehiivFormId: 'a5f5e37c-65a6-4969-9d49-273bf2e7d54a',
 }
 
 module.exports = siteMetadata

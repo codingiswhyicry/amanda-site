@@ -67,12 +67,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${exo.variable} scroll-smooth`}
       suppressHydrationWarning
     >
-      <link rel="icon" type="image/png" href={`${basePath}/static/favicons/favicon.png`} />
-      <link rel="shortcut icon" href={`${basePath}/static/favicons/favicon.png`} />
-      <link rel="apple-touch-icon" href={`${basePath}/static/favicons/favicon.png`} />
+      <link rel="icon" href={`${basePath}/favicon.ico`} sizes="any" />
+      <link rel="apple-touch-icon" href={`${basePath}/apple-touch-icon.png`} />
       <link rel="manifest" href={`${basePath}/static/favicons/site.webmanifest`} />
       <meta name="msapplication-TileColor" content="#000000" />
-      <meta name="msapplication-TileImage" content={`${basePath}/static/favicons/favicon.png`} />
+      <meta name="msapplication-TileImage" content={`${basePath}/apple-touch-icon.png`} />
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />

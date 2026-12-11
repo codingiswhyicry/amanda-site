@@ -1,15 +1,15 @@
 import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
 import SocialIcon from '@/components/social-icons'
-import NewsletterForm from 'pliny/ui/NewsletterForm'
+import BeehiivForm from '@/components/BeehiivForm'
 
 export default function Footer() {
   return (
     <footer>
       <div className="mt-16 flex flex-col items-center">
-        {siteMetadata.newsletter?.provider && (
-          <div className="mb-8 flex items-center justify-center">
-            <NewsletterForm />
+        {siteMetadata.beehiivFormId && (
+          <div className="mb-8 w-full px-4">
+            <BeehiivForm />
           </div>
         )}
         <div className="mb-3 flex space-x-4">

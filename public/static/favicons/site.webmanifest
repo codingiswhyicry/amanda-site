@@ -3,7 +3,7 @@
   "short_name": "codingiswhyicry",
   "icons": [
     {
-      "src": "/static/favicons/favicon.png",
+      "src": "/apple-touch-icon.png",
       "sizes": "144x144",
       "type": "image/png"
     }
