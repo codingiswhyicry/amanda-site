@@ -8,13 +8,13 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 // Note: these headers are only applied by `next dev`/`next start`. The GitHub Pages static export ignores headers().
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app analytics.umami.is *.googletagmanager.com *.beehiiv.com;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app analytics.umami.is *.googletagmanager.com *.beehiiv.com www.youtube.com;
   style-src 'self' 'unsafe-inline' *.beehiiv.com;
   img-src * blob: data:;
   media-src *.s3.amazonaws.com;
   connect-src *;
   font-src 'self';
-  frame-src giscus.app *.beehiiv.com
+  frame-src giscus.app *.beehiiv.com www.youtube.com www.youtube-nocookie.com
 `
 
 const securityHeaders = [

@@ -217,3 +217,271 @@ input:-webkit-autofill:focus {
   display: inline-block;
   vertical-align: middle;
 }
+
+/* ---------- Sticky music player (components/MusicPlayer.tsx) ---------- */
+/* Colors come from the site theme: frost panel in light mode, deep blue-gray in dark, sequim accent. */
+.mp-root {
+  --mp-bg: var(--color-gray-100);
+  --mp-fg: var(--color-gray-950);
+  --mp-muted: var(--color-gray-600);
+  --mp-line: var(--color-gray-200);
+  --mp-key: var(--color-gray-50);
+  --mp-key-hover: var(--color-white);
+  --mp-dot: var(--color-gray-400);
+  --mp-accent: var(--color-sequim); /* fills */
+  --mp-glow: 0 0 0; /* collapsed player's glow: black in light mode, white in dark */
+  --mp-accent-line: var(--color-primary-600); /* thin marks: darker so they read on frost */
+  --mp-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 12px 32px -14px rgb(0 0 0 / 0.35);
+
+  color: var(--mp-fg);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    left 0.25s cubic-bezier(0.3, 0.7, 0.2, 1),
+    top 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.dark .mp-root {
+  --mp-bg: var(--color-gray-900);
+  --mp-fg: var(--color-gray-100);
+  --mp-muted: var(--color-gray-400);
+  --mp-line: var(--color-goth-blueberry);
+  --mp-key: var(--color-gray-800);
+  --mp-key-hover: var(--color-goth-blueberry);
+  --mp-dot: var(--color-gray-600);
+  --mp-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 12px 32px -14px rgb(0 0 0 / 0.8);
+  --mp-accent-line: var(--color-sequim);
+  --mp-glow: 255 255 255;
+}
+.mp-root.mp-dragging {
+  transition: none;
+}
+.mp-root.mp-dragging,
+.mp-root.mp-dragging * {
+  cursor: grabbing !important;
+}
+
+.mp-card,
+.mp-tile {
+  background: var(--mp-bg);
+  border: 1px solid var(--mp-line);
+  box-shadow: var(--mp-shadow);
+}
+
+.mp-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+}
+/* Kept mounted (so the YouTube iframe keeps playing) but visually gone. */
+.mp-card.mp-hidden {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.mp-hidden .mp-marquee > span {
+  animation: none;
+}
+.mp-head {
+  border-bottom: 1px solid var(--mp-line);
+}
+
+.mp-star {
+  display: block;
+  color: var(--mp-dot);
+  transition:
+    color 0.2s ease,
+    filter 0.2s ease;
+}
+.mp-playing .mp-star {
+  color: var(--mp-accent-line);
+  filter: drop-shadow(0 0 3px var(--mp-accent));
+}
+
+.mp-screen {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--color-black);
+}
+.mp-screen-hidden {
+  aspect-ratio: auto;
+  height: 0;
+}
+
+/* title: glides to its end and back; short titles stay put */
+.mp-marquee {
+  container-type: inline-size;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(90deg, #000 92%, transparent);
+}
+.mp-marquee > span {
+  display: inline-block;
+  padding-right: 1.5rem;
+  animation: mp-glide 14s ease-in-out infinite alternate; /* duration is set per title */
+}
+
+.mp-rail,
+.mp-fill {
+  height: 2px;
+  transform: translateY(-50%);
+}
+.mp-rail {
+  background: var(--mp-line);
+}
+.mp-fill {
+  background: var(--mp-fg);
+}
+.mp-head-tick {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--mp-accent-line);
+}
+
+.mp-key {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  color: var(--mp-fg);
+  background: var(--mp-key);
+  border: 1px solid var(--mp-line);
+  transition:
+    background-color 0.12s ease,
+    transform 0.08s ease;
+}
+.mp-key-lg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.mp-head .mp-key {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.mp-key:hover:not(:disabled) {
+  background: var(--mp-key-hover);
+}
+.mp-key:active:not(:disabled),
+.mp-play:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.mp-key[aria-pressed='true'] {
+  color: var(--mp-accent-line);
+}
+.mp-key:disabled,
+.mp-play:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mp-play {
+  color: var(--color-gray-950);
+  background: var(--mp-accent);
+  transition:
+    filter 0.12s ease,
+    transform 0.08s ease;
+}
+.mp-play:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* queue */
+.mp-queue {
+  border-top: 1px solid var(--mp-line);
+}
+.mp-queue-label,
+.mp-queue-num {
+  color: var(--mp-muted);
+}
+.mp-queue-list {
+  max-height: 8.5rem;
+  margin-inline: -0.375rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y; /* the root disables touch scrolling for dragging */
+  scrollbar-width: thin;
+  scrollbar-color: var(--mp-dot) transparent;
+}
+.mp-queue-item {
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mp-queue-item:hover,
+.mp-queue-item:focus-visible {
+  background: var(--mp-key-hover);
+}
+
+/* collapsed: round headphones button with a slow glow */
+.mp-tile {
+  border-radius: 9999px;
+  transition: transform 0.15s ease;
+}
+.mp-tile:hover {
+  transform: translateY(-1px);
+}
+.mp-tile::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px rgb(var(--mp-glow) / 0.35),
+    0 0 14px 2px rgb(var(--mp-glow) / 0.5),
+    0 0 32px 8px rgb(var(--mp-glow) / 0.3);
+  opacity: 0.5;
+  animation: mp-glow 9s ease-in-out infinite;
+}
+/* title beside the headphones */
+.mp-mini-title {
+  letter-spacing: 0.02em;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.mp-mini-title > span {
+  padding-inline: 0.5rem;
+}
+.mp-playing .mp-phones {
+  animation: mp-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes mp-glow {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+@keyframes mp-glide {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  88%,
+  100% {
+    transform: translateX(min(0px, 100cqw - 100%));
+  }
+}
+@keyframes mp-bob {
+  0%,
+  100% {
+    transform: translateY(1px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-1px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-root,
+  .mp-marquee > span,
+  .mp-phones,
+  .mp-tile::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

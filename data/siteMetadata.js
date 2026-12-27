@@ -22,6 +22,9 @@ const siteMetadata = {
       googleAnalyticsId: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || '', // e.g. G-XXXXXXX
     },
   },
+  // YouTube playlist for the floating music player (bare ID or full playlist URL). Empty hides it.
+  // Its songs are pulled into data/music-playlist.json on every dev/build by scripts/update-playlist.mjs.
+  musicPlaylistId: 'https://youtube.com/playlist?list=PLRRWEpzSqApI&si=49qD48q35RiSIiyf',
   // Beehiiv subscribe form ID (Beehiiv > Grow > Subscribe Forms). Remove to hide the form.
   beehiivFormId: 'a5f5e37c-65a6-4969-9d49-273bf2e7d54a',
 }
